@@ -13744,6 +13744,20 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
     body > .seir-credit-pill { display: none; }
   }
 </style>
+<script id="clean-page-route">
+(function(){
+  try{
+    const url=new URL(window.location.href);
+    if(/^https?:$/.test(url.protocol)){
+      const leaf=decodeURIComponent(url.pathname.split("/").pop()||"");
+      if(["副本報名.html","手冊.html"].includes(leaf)){
+        url.pathname=url.pathname.replace(/\.html$/i,"");
+        history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+      }
+    }
+  }catch(error){ /* Leave the current URL unchanged if unavailable. */ }
+})();
+</script>
 </head>
 <body data-site-page="PVERegistration">
 <nav class="topbar" id="floatingNav" aria-label="主要導覽">
@@ -13757,7 +13771,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
         <a href="#registrationTop" class="active" aria-current="page">報名總覽</a>
         <a href="#selectedDayHero">隊伍速覽</a>
         <a href="#days">完整隊伍</a>
-        <a href="手冊.html">使用手冊</a>
+        <a href="手冊">使用手冊</a>
       </div>
       <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="切換白天或夜間模式">☀ 白天</button>
     </div>
@@ -13789,7 +13803,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
     <a href="#registrationTop" class="pve-mnav-link is-current" aria-current="page"><span class="pve-mnav-link-icon">⌂</span><span class="pve-mnav-link-copy"><strong>報名總覽</strong><small>我的隊伍與建立隊伍</small></span><span class="pve-mnav-current-pill">總覽</span></a>
     <a href="#selectedDayHero" class="pve-mnav-link"><span class="pve-mnav-link-icon">▦</span><span class="pve-mnav-link-copy"><strong>隊伍速覽</strong><small>查看近期隊伍</small></span><span class="pve-mnav-link-arrow">↗</span></a>
     <a href="#days" class="pve-mnav-link"><span class="pve-mnav-link-icon">☷</span><span class="pve-mnav-link-copy"><strong>完整隊伍</strong><small>瀏覽及報名隊伍</small></span><span class="pve-mnav-link-arrow">↗</span></a>
-    <a href="手冊.html" class="pve-mnav-link"><span class="pve-mnav-link-icon">▤</span><span class="pve-mnav-link-copy"><strong>使用手冊</strong><small>查看操作教學</small></span><span class="pve-mnav-link-arrow">↗</span></a>
+    <a href="手冊" class="pve-mnav-link"><span class="pve-mnav-link-icon">▤</span><span class="pve-mnav-link-copy"><strong>使用手冊</strong><small>查看操作教學</small></span><span class="pve-mnav-link-arrow">↗</span></a>
   </nav>
 </div>
 
@@ -22359,5 +22373,12 @@ html body #teamPosterModal .poster-range-field input:focus-visible{outline:2px s
 #registrationTop,#selectedDayHero,#days{scroll-margin-top:120px}
 @media(max-width:768px){#registrationTop,#selectedDayHero,#days{scroll-margin-top:100px}}
 </style>
+<script id="local-preview-navigation">
+if(location.protocol==="file:"){
+  document.querySelectorAll('a[href="副本報名"],a[href="手冊"]').forEach(a=>{
+    a.setAttribute("href",a.getAttribute("href")+".html");
+  });
+}
+</script>
 </body>
 </html>
