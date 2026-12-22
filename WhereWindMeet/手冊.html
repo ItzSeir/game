@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>夢回花深處｜使用手冊</title>
-  <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzOJ5c0386XX_6Nc30CH9okPokvMTOGA9BhpgeuKTS_CyC4_QO3OITuVe4&s=10">
+  <title>副本助手｜使用手冊</title>
 
   <script>
     (function(){
@@ -3487,7 +3486,7 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
     min-width:0 !important;flex:0 0 auto !important;
   }
   html body #floatingNav .brand-group::before{
-    content:'✿';display:grid;place-items:center;
+    content:'▦';display:grid;place-items:center;
     flex:0 0 39px;width:39px;height:39px;
     background:linear-gradient(140deg,#7394f2,#967be4 59%,#c783c6);
     border:1px solid rgba(255,255,255,.22);border-radius:14px;
@@ -3645,7 +3644,7 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
   .pve-mnav-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;border:0;background:transparent !important;color:var(--ui-text);padding:1px 2px 1px 3px;box-shadow:none !important;}
   .pve-mnav-brand:focus-visible,.pve-mnav-icon-btn:focus-visible,.pve-mnav-close:focus-visible,
   .pve-mnav-link:focus-visible{outline:2px solid var(--ui-accent) !important;outline-offset:3px;}
-  .pve-mnav-flower{flex:0 0 41px;display:grid;place-items:center;width:41px;height:41px;border-radius:15px;
+  .pve-mnav-mark{flex:0 0 41px;display:grid;place-items:center;width:41px;height:41px;border-radius:15px;
     color:#fff;font-size:26px;font-weight:500;line-height:1;background:linear-gradient(135deg,#7c9fff 0%,#9774e4 53%,#d085c2 100%);
     border:1px solid rgba(255,255,255,.23);box-shadow:0 4px 13px rgba(126,106,224,.23),inset 0 1px 0 rgba(255,255,255,.22);}
   .pve-mnav-brand-text{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:3px;}
@@ -3702,20 +3701,17 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
   .pve-mnav-footer-flower{font-size:15px;color:#c58acb;}
   .pve-mnav-version{margin-left:auto;opacity:.7;font-size:9px;}
   body.pve-mnav-open{overflow:hidden !important;}
-  .pve-petal-layer{position:fixed;inset:0;z-index:120000;pointer-events:none;overflow:hidden;}
-  .pve-secret-petal{position:absolute;left:var(--petal-left);top:-35px;color:var(--petal-color);font-size:var(--petal-size);opacity:0;
-    text-shadow:0 4px 12px rgba(126,85,158,.2);animation:pve-secret-fall var(--petal-duration) ease-in forwards;}
-  @keyframes pve-secret-fall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}15%{opacity:.92}85%{opacity:.85}100%{opacity:0;transform:translate3d(var(--petal-drift),100dvh,0) rotate(var(--petal-rotate))}}
+
 }
 @media(max-width:365px){
   .pve-mnav-brand{gap:7px;}
-  .pve-mnav-flower{width:37px;height:37px;flex-basis:37px;font-size:24px;}
+  .pve-mnav-mark{width:37px;height:37px;flex-basis:37px;font-size:24px;}
   .pve-mnav-brand-text strong{font-size:13px;}
   .pve-mnav-icon-btn{width:39px;height:39px;flex-basis:39px;}
   .pve-mnav-actions{gap:4px;}
 }
 @media(prefers-reduced-motion:reduce){
-  .pve-mnav-panel,.pve-mnav-scrim,.pve-mnav-burger-lines i,.pve-secret-petal{transition:none !important;animation:none !important;}
+  .pve-mnav-panel,.pve-mnav-scrim,.pve-mnav-burger-lines i{transition:none !important;animation:none !important;}
 }
 
 
@@ -3817,30 +3813,41 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
     body > .seir-credit-pill { display: none; }
   }
 </style>
+<script id="clean-page-route">
+(function(){
+  try{
+    const url=new URL(window.location.href);
+    if(/^https?:$/.test(url.protocol)){
+      const leaf=decodeURIComponent(url.pathname.split("/").pop()||"");
+      if(["副本報名.html","手冊.html"].includes(leaf)){
+        url.pathname=url.pathname.replace(/\.html$/i,"");
+        history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+      }
+    }
+  }catch(error){ /* Leave the current URL unchanged if unavailable. */ }
+})();
+</script>
 </head>
 
 <body class="wherewindmeet-docs-page" data-site-page="documentation">
   <nav aria-label="主要導覽" class="topbar" id="floatingNav">
 <div class="topbar-content">
 <div class="brand-group">
-<span class="brand-badge">夢回花深處</span>
+<span class="brand-badge">副本助手</span>
 <span class="brand-badge sub">手冊</span>
 </div>
 <div class="nav-wrap">
 <div class="nav">
-<a href="index">首頁</a>
-<a href="PVERegistration">副本報名</a>
-<a href="gallery">江湖回憶錄</a>
-<a href="activities">歷屆活動</a>
-<a href="documentation" class="active" aria-current="page">手冊</a>
+<a href="副本報名">副本報名</a>
+<a href="手冊" class="active" aria-current="page">手冊</a>
 </div>
 <button aria-label="切換白天或夜間模式" class="theme-toggle" id="siteThemeToggleBtn" type="button">☀ 白天</button>
 </div>
 <!-- Mobile-only navigation. Keep the original desktop links and theme button intact. -->
 <div aria-label="手機主導覽" class="pve-mnav-bar">
-<button aria-label="夢回花深處，返回頁面頂部" class="pve-mnav-brand" id="pveMnavBrand" type="button">
-<span aria-hidden="true" class="pve-mnav-flower">✿</span>
-<span class="pve-mnav-brand-text"><strong>夢回花深處</strong><small>手冊 <span class="pve-mnav-brand-dot">·</span> DOCS</small></span>
+<button aria-label="副本助手，返回頁面頂部" class="pve-mnav-brand" id="pveMnavBrand" type="button">
+<span aria-hidden="true" class="pve-mnav-mark">▦</span>
+<span class="pve-mnav-brand-text"><strong>副本助手</strong><small>使用手冊</small></span>
 </button>
 <div class="pve-mnav-actions">
 <button aria-label="切換至淺色模式" class="pve-mnav-icon-btn pve-mnav-theme" id="pveMnavTheme" title="切換外觀" type="button">
@@ -3857,17 +3864,13 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
 <div class="pve-mnav-scrim" hidden="" id="pveMnavScrim"></div>
 <div aria-hidden="true" aria-label="網站導覽" aria-modal="true" class="pve-mnav-panel" hidden="" id="pveMnavPanel" role="dialog">
 <div class="pve-mnav-panel-heading">
-<div><h2>去哪裡看看？</h2><p>探索夢回花深處的每個角落</p></div>
+<div><h2>網站導覽</h2><p>選擇要前往的頁面</p></div>
 <button aria-label="關閉網站選單" class="pve-mnav-close" id="pveMnavClose" type="button">×</button>
 </div>
 <nav aria-label="網站頁面" class="pve-mnav-links">
-<a class="pve-mnav-link" href="index"><span class="pve-mnav-link-icon">⌂</span><span class="pve-mnav-link-copy"><strong>首頁</strong><small>回到江湖入口</small></span><span class="pve-mnav-link-arrow">↗</span></a>
-<a class="pve-mnav-link" href="PVERegistration"><span class="pve-mnav-link-icon">⚔</span><span class="pve-mnav-link-copy"><strong>副本報名</strong><small>找隊、開團、報名副本</small></span></a>
-<a class="pve-mnav-link" href="gallery"><span class="pve-mnav-link-icon">▧</span><span class="pve-mnav-link-copy"><strong>江湖回憶錄</strong><small>收藏一起走過的故事</small></span><span class="pve-mnav-link-arrow">↗</span></a>
-<a class="pve-mnav-link" href="activities"><span class="pve-mnav-link-icon">✧</span><span class="pve-mnav-link-copy"><strong>歷屆活動</strong><small>看看過往的精彩時刻</small></span><span class="pve-mnav-link-arrow">↗</span></a>
-<a aria-current="page" class="pve-mnav-link is-current" href="documentation"><span class="pve-mnav-link-icon">▤</span><span class="pve-mnav-link-copy"><strong>使用手冊</strong><small>目前所在頁面</small></span><span class="pve-mnav-current-pill">目前頁面</span></a>
+<a class="pve-mnav-link" href="副本報名"><span class="pve-mnav-link-icon">⚔</span><span class="pve-mnav-link-copy"><strong>副本報名</strong><small>找隊、開團、報名副本</small></span><span class="pve-mnav-link-arrow">↗</span></a>
+<a aria-current="page" class="pve-mnav-link is-current" href="手冊"><span class="pve-mnav-link-icon">▤</span><span class="pve-mnav-link-copy"><strong>使用手冊</strong><small>目前所在頁面</small></span><span class="pve-mnav-current-pill">目前頁面</span></a>
 </nav>
-<div class="pve-mnav-footer"><span aria-hidden="true" class="pve-mnav-footer-flower">✿</span><span>江湖不遠，花深處見。</span><span class="pve-mnav-version">夢回花深處</span></div>
 </div>
   <div class="floatingTools" aria-label="手機閱讀工具">
     <button class="floatingBtn mobileTocBtn" id="mobileTocBtn" type="button" aria-label="開啟本頁目錄">☷</button>
@@ -3929,9 +3932,9 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
     <main class="content">
       <header class="docHeader">
         <div class="breadcrumb">
-          <span>夢回花深處</span>
+          <span>副本助手</span>
           <span>›</span>
-          <span id="breadcrumbName">Documentation</span>
+          <span id="breadcrumbName">使用手冊</span>
         </div>
 
         <h1 class="docTitle" id="docTitle">使用教學</h1>
@@ -3962,20 +3965,18 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
        ONLY CHANGE THIS CONFIG
        ========================================================= */
     const DOCS_CONFIG = {
-      // GitHub account name
       owner: "ItzSeir",
-
-      // Repository name, for example: ItzSeir or WhereWindMeet
-      repo: "WhereWindMeet",
-
-      // Branch name
+      repo: "game",
       branch: "main",
-
-      // Folder containing all .md files
-      folder: "data/wherewindmeet-docs",
-
-      // Open this file first. Leave empty to open the first file.
-      defaultFile: "01-start.md"
+      folder: "WhereWindMeet/data/wherewindmeet-docs",
+      // Relative to 副本報名.html / 手冊.html in the WhereWindMeet directory.
+      deployedFolder: "data/wherewindmeet-docs/",
+      defaultFile: "01-副本組隊頁面手冊.md",
+      // Fallback if the GitHub Contents API is temporarily unavailable or rate-limited.
+      fallbackFiles: [
+        "01-副本組隊頁面手冊.md",
+        "02-DC機器人副本報名手冊.md"
+      ]
     };
 
     /* =========================================================
@@ -4036,6 +4037,78 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
         .join("/");
 
       return `https://api.github.com/repos/${encodeURIComponent(DOCS_CONFIG.owner)}/${encodeURIComponent(DOCS_CONFIG.repo)}/contents/${path}?ref=${encodeURIComponent(DOCS_CONFIG.branch)}`;
+    }
+
+    function deployedMarkdownUrl(filename){
+      return new URL(DOCS_CONFIG.deployedFolder + encodeURIComponent(filename), document.baseURI).href;
+    }
+
+    function rawMarkdownUrl(filename){
+      const path = DOCS_CONFIG.folder.split("/").map(encodeURIComponent).join("/");
+      return "https://raw.githubusercontent.com/" +
+        encodeURIComponent(DOCS_CONFIG.owner) + "/" + encodeURIComponent(DOCS_CONFIG.repo) + "/" +
+        encodeURIComponent(DOCS_CONFIG.branch) + "/" + path + "/" + encodeURIComponent(filename);
+    }
+
+    function fallbackDocItems(){
+      return DOCS_CONFIG.fallbackFiles.map(name=>({
+        name, type:"file",
+        download_url:rawMarkdownUrl(name)
+      }));
+    }
+
+    function readDocHash(){
+      const raw=location.hash.replace(/^#/,"");
+      if(raw.startsWith("doc=")){
+        const params=new URLSearchParams(raw);
+        return params.get("doc")||"";
+      }
+      try{return decodeURIComponent(raw);}catch(error){return raw;}
+    }
+
+    function normalizeMarkdownResources(file){
+      // Markdown is loaded from a subfolder, so ./asset/1/*.png must be relative to that file,
+      // not to the HTML shell (which lives two levels higher).
+      const source=file._resolvedMarkdownUrl || file.download_url || deployedMarkdownUrl(file.name);
+      const absolute=(value)=>{
+        const trimmed=(value||"").trim();
+        if(!trimmed || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(trimmed)) return value;
+        try{
+          if(trimmed.startsWith(DOCS_CONFIG.deployedFolder)){
+            return new URL(trimmed,document.baseURI).href;
+          }
+          return new URL(trimmed,source).href;
+        }catch(error){return value;}
+      };
+      el.markdownBody.querySelectorAll("img[src],video[src],audio[src],source[src]").forEach(node=>{
+        node.setAttribute("src",absolute(node.getAttribute("src")));
+      });
+      el.markdownBody.querySelectorAll("a[href]").forEach(link=>{
+        const href=(link.getAttribute("href")||"").trim();
+        if(!href || href.startsWith("#") || /^(?:mailto:|tel:|javascript:|data:)/i.test(href))return;
+        let target;
+        try{target=new URL(href,document.baseURI);}catch(error){return;}
+        let leaf=target.pathname.split("/").pop()||"";
+        try{leaf=decodeURIComponent(leaf);}catch(error){}
+        // Relative or same-site links to either page always use the new clean route.
+        const relative=!/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
+        if(relative || target.origin===location.origin){
+          if(/^(?:PVERegistration|副本報名)(?:\.html)?$/i.test(leaf)){
+            link.setAttribute("href","副本報名"+target.search+target.hash);return;
+          }
+          if(/^(?:documentation|手冊)(?:\.html)?$/i.test(leaf)){
+            link.setAttribute("href","手冊"+target.search+target.hash);return;
+          }
+          if(/\.md$/i.test(leaf) && state.files.some(item=>item.name===leaf)){
+            link.setAttribute("href","#doc="+encodeURIComponent(leaf));
+            link.addEventListener("click",event=>{
+              event.preventDefault();openDocument(leaf);
+            });return;
+          }
+        }
+        // Relative downloads and supporting images follow the original Markdown's directory.
+        link.setAttribute("href",absolute(href));
+      });
     }
 
     function cleanFilename(filename){
@@ -4151,16 +4224,21 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
       try{
         el.statusBox.textContent = "正在從 GitHub 讀取文件資料夾…";
 
-        const response = await fetch(apiFolderUrl(), {
-          headers: { "Accept": "application/vnd.github+json" },
-          cache: "no-store"
-        });
-
-        if(!response.ok){
-          throw new Error(`GitHub API ${response.status}`);
+        let items;
+        try{
+          const response=await fetch(apiFolderUrl(),{
+            headers:{"Accept":"application/vnd.github+json"},
+            cache:"no-store"
+          });
+          if(!response.ok)throw new Error(`GitHub API ${response.status}`);
+          items=await response.json();
+          if(!Array.isArray(items) || !items.some(item=>item.type==="file" && /\.md$/i.test(item.name))){
+            throw new Error("GitHub 資料夾未傳回 Markdown 清單");
+          }
+        }catch(error){
+          console.warn("GitHub Contents API unavailable; using local document filenames.",error);
+          items=fallbackDocItems();
         }
-
-        const items = await response.json();
 
         state.files = items
           .filter(item => item.type === "file" && /\.md$/i.test(item.name))
@@ -4201,7 +4279,7 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
 
         el.statusBox.textContent = `已找到 ${state.files.length} 篇文章，其中 ${state.files.filter(file => metadataFor(file).pinned).length} 篇置頂。`;
 
-        const hashFile = decodeURIComponent(location.hash.replace(/^#doc=/, ""));
+        const hashFile = readDocHash();
         const firstFile =
           state.files.find(file => file.name === hashFile) ||
           state.files.find(file => file.name === DOCS_CONFIG.defaultFile) ||
@@ -4275,15 +4353,23 @@ html[data-theme="light"] {--ui-panel:#ffffff;--ui-panel-2:#f7f9fd;--ui-panel-3:#
         return state.documents.get(file.name);
       }
 
-      const response = await fetch(file.download_url, { cache:"no-store" });
-
-      if(!response.ok){
-        throw new Error(`無法讀取 ${file.name}`);
+      // Try the deployed Markdown first, then GitHub raw content as a fallback.
+      const candidates=[deployedMarkdownUrl(file.name),file.download_url,rawMarkdownUrl(file.name)];
+      let lastError;
+      for(const url of [...new Set(candidates.filter(Boolean))]){
+        try{
+          const response=await fetch(url,{cache:"no-store"});
+          if(!response.ok)throw new Error(`HTTP ${response.status}`);
+          if((response.headers.get("content-type")||"").includes("text/html")){
+            throw new Error("返回的是 HTML，而非 Markdown");
+          }
+          const markdown=await response.text();
+          file._resolvedMarkdownUrl=response.url||url;
+          state.documents.set(file.name,markdown);
+          return markdown;
+        }catch(error){lastError=error;}
       }
-
-      const markdown = await response.text();
-      state.documents.set(file.name, markdown);
-      return markdown;
+      throw new Error(`無法讀取 ${file.name}${lastError?.message ? "（"+lastError.message+"）" : ""}`);
     }
 
     async function openDocument(filename, updateHash = true){
@@ -4324,13 +4410,14 @@ const safeHtml = DOMPurify.sanitize(rawHtml, {
 });
 
 el.markdownBody.innerHTML = safeHtml;
+normalizeMarkdownResources(file);
 enhanceMarkdownCheckboxes();
 normalizeLegacyComponents();
 el.docTitle.textContent = `${meta.icon && meta.icon !== "▤" ? `${meta.icon} ` : ""}${title}`;
 el.docFile.textContent = "";
 el.breadcrumbName.textContent = title;
 renderDocumentMetadata(meta);
-document.title = `${title}｜夢回手冊`;
+document.title = `${title}｜使用手冊`;
 
         prepareHeadings();
         setupInternalHeadingLinks();
@@ -5181,7 +5268,7 @@ document.title = `${title}｜夢回手冊`;
   window.showAppToast=function(message,tone='info',title=''){
     const kind=tone==='danger'?'error':tone;
     const el=document.createElement('div');el.className='wwm-toast';el.dataset.kind=kind;
-    const icon=document.createElement('span');icon.className='wwm-toast-icon';icon.textContent=kind==='success'?'✓':kind==='error'?'!':'✿';
+    const icon=document.createElement('span');icon.className='wwm-toast-icon';icon.textContent=kind==='success'?'✓':kind==='error'?'!':'▦';
     const text=document.createElement('span');text.textContent=(title?title+' · ':'')+String(message);
     el.append(icon,text);stack.appendChild(el);
     const clear=()=>{el.remove();};const timeout=setTimeout(clear,3800);
@@ -5203,7 +5290,7 @@ document.title = `${title}｜夢回手冊`;
  if(!bar||!burger||!panel||!scrim||!close||!brand||!theme)return;
  const mobile=window.matchMedia('(max-width:768px)');
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let expanded=false,lastFocus=null,longPressTimer=null,longPressTriggered=false,brandTaps=0,brandTapTime=0;
+ let expanded=false,lastFocus=null;
  function setPanelTop(){
    const bottom=bar.getBoundingClientRect().bottom;
    document.documentElement.style.setProperty('--pve-mnav-panel-top',Math.ceil(bottom+9)+'px');
@@ -5234,7 +5321,6 @@ document.title = `${title}｜夢回手冊`;
    }
  }
  burger.addEventListener('click',e=>{
-   if(longPressTriggered){longPressTriggered=false;e.preventDefault();return;}
    setExpanded(!expanded);
  });
  close.addEventListener('click',()=>setExpanded(false));
@@ -5266,43 +5352,7 @@ document.title = `${title}｜夢回手冊`;
  brand.addEventListener('click',()=>{
    if(!mobile.matches)return;
    window.scrollTo({top:0,behavior:reduceMotion.matches?'auto':'smooth'});
-   const now=Date.now();brandTaps=now-brandTapTime<2500?brandTaps+1:1;brandTapTime=now;
-   if(brandTaps>=5){brandTaps=0;triggerSecret();}
  });
- // Easter egg: press and hold the burger for ~1 second (or tap the flower 5 times).
- function triggerSecret(){
-   setExpanded(false,false);
-   if(typeof window.showAppToast==='function')window.showAppToast('🌸 花深處的秘密被你找到了！江湖路遠，繁花相伴。','success','隱藏彩蛋');
-   if(reduceMotion.matches)return;
-   const layer=document.createElement('div');layer.className='pve-petal-layer';layer.setAttribute('aria-hidden','true');
-   const palette=['#eaa5c9','#cfa8f1','#f9c6d8','#a5c4ff','#f4d3ef'];
-   for(let i=0;i<23;i++){
-     const petal=document.createElement('span');petal.className='pve-secret-petal';petal.textContent=i%4===0?'✿':'❀';
-     petal.style.setProperty('--petal-left',`${3+(i*37)%94}%`);
-     petal.style.setProperty('--petal-color',palette[i%palette.length]);
-     petal.style.setProperty('--petal-size',`${13+i%6*4}px`);
-     petal.style.setProperty('--petal-duration',`${2.7+(i%5)*.36}s`);
-     petal.style.setProperty('--petal-drift',`${-90+(i*27)%180}px`);
-     petal.style.setProperty('--petal-rotate',`${(i%2===0?1:-1)*(190+i*22)}deg`);
-     petal.style.animationDelay=`${(i%8)*.12}s`;
-     layer.appendChild(petal);
-   }
-   document.body.appendChild(layer);
-   setTimeout(()=>layer.remove(),5600);
- }
- function cancelLongPress(){if(longPressTimer!==null){clearTimeout(longPressTimer);longPressTimer=null;}}
- burger.addEventListener('pointerdown',e=>{
-   if(e.button!==0)return;
-   longPressTriggered=false;
-   cancelLongPress();
-   longPressTimer=setTimeout(()=>{longPressTriggered=true;triggerSecret();cancelLongPress();},1050);
- });
- for(const event of ['pointerup','pointercancel','pointerleave'])burger.addEventListener(event,cancelLongPress);
- burger.addEventListener('contextmenu',e=>{if(mobile.matches)e.preventDefault();});
- burger.addEventListener('keydown',e=>{
-   if(e.shiftKey&&e.key==='Enter'){e.preventDefault();longPressTriggered=true;triggerSecret();}
- });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelLongPress();});
 })();
 </script>
 <script id="wwm-docs-feedback">
@@ -5318,5 +5368,12 @@ document.title = `${title}｜夢回手冊`;
 })();
 </script>
 <div class="seir-credit-pill" aria-label="筱風製作"><strong class="seir-credit-pill__name">筱風</strong><span>製作</span></div>
+<script id="local-preview-navigation">
+if(location.protocol==="file:"){
+  document.querySelectorAll('a[href="副本報名"],a[href="手冊"]').forEach(a=>{
+    a.setAttribute("href",a.getAttribute("href")+".html");
+  });
+}
+</script>
 </body>
 </html>
